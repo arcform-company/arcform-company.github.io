@@ -29,13 +29,13 @@ footer { margin-top:3rem; color:var(--muted); font-size:13px; }
 <body><div class="wrap">
 <a class="brand" href="../../"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 42.6 A22 22 0 0 1 50.66 30.94" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="54" cy="42.6" r="4.2" style="fill:var(--accent)"/></svg>arcform<i>.</i></a>
 <h1><b>épure</b> Privacy Policy</h1>
-<p><strong>Last updated: November 27, 2026.</strong>
+<p><strong>Last updated: December 5, 2026.</strong>
 épure is made by Nicholas Qiu, trading as Arcform ("we"). Contact: arcform.company@gmail.com</p>
 <h2>The short version</h2>
 <ul>
-<li>épure has <strong>no accounts, no servers of our own, no ads, no analytics and no tracking.</strong> We never receive, sell or share your data.</li>
+<li>épure has <strong>no accounts, no ads, no analytics and no tracking</strong>, and no servers of our own except a relay for the optional AI try-on, which stores no photos. We never sell or share your data.</li>
 <li>Your wardrobe, photos, outfits and style profile <strong>stay on your iPhone.</strong></li>
-<li>Photo analysis, outfit suggestions, try-on images and style chat are produced <strong>on your iPhone</strong>. épure never uploads your photos. A photo leaves your iPhone only if you choose to share it (for example to Google Lens) or save a backup.</li>
+<li>Photo analysis, outfit suggestions, try-on images and style chat are produced <strong>on your iPhone</strong>. épure never uploads your photos unless you turn on AI try-on (see below). Otherwise a photo leaves your iPhone only if you choose to share it (for example to Google Lens) or save a backup.</li>
 <li>A few optional features contact outside services. They're listed below with exactly what is sent.</li>
 </ul>
 <h2>What épure stores on your iPhone</h2>
@@ -44,10 +44,11 @@ footer { margin-top:3rem; color:var(--muted); font-size:13px; }
 - outfits, including outfit photos you take, likes, and the occasion and weather they were for;
 - saved looks and inspiration: images, links, notes and credits;
 - your style profile (what épure has learned about your taste) and your settings, including a city name if you type one in;
-- a cache of try-on images made from your garment photos, and a weather cache (the forecast and your town's name).</p>
+- a cache of try-on images made from your garment photos, and a weather cache (the forecast and your town's name);
+- if you use AI try-on: your try-on photo on a plain background (left out of iPhone backups), finished AI images, and the AI try-on setting, your tester code and a random install code.</p>
 <p>Style chat conversations are not saved. épure does not sync any of this through iCloud or another service. Your iPhone's own backups (for example iCloud Backup) may include it, depending on your settings.</p>
 <h2>On-device intelligence</h2>
-<p>épure uses Apple's on-device frameworks (Core ML, Vision and Apple's on-device language model) to recognise clothing, cut out photos, suggest outfits, render try-ons and power style chat. This processing happens on your iPhone.</p>
+<p>épure uses Apple's on-device frameworks (Core ML, Vision and Apple's on-device language model) to recognise clothing, cut out photos, suggest outfits, render try-ons and power style chat. This processing happens on your iPhone, except AI try-on, if you turn it on (see below).</p>
 <h2>Permissions (all optional)</h2>
 <ul>
 <li><strong>Camera and Photos:</strong> to add photos of your clothes and outfits.</li>
@@ -105,9 +106,28 @@ footer { margin-top:3rem; color:var(--muted); font-size:13px; }
 <td>The website you open</td>
 <td>A normal page visit</td>
 </tr>
+<tr>
+<td>AI try-on (optional, off by default)</td>
+<td>Arcform's try-on relay, then Google Cloud (Vertex AI); Google's Firebase App Check</td>
+<td>To the relay: your try-on photo and a photo of the main garment in that outfit, with a random code for your copy of épure, your beta tester code and an App Check token. To Firebase App Check: Apple's App Attest data and basic app information (such as SDK versions), to confirm the request comes from the genuine app</td>
+</tr>
 </tbody>
 </table></div>
 <p>Each of these services handles requests under its own privacy policy.</p>
+<h2>AI try-on (optional, beta)</h2>
+<p>AI try-on makes a realistic picture of you wearing an outfit. It's off until you turn it on and agree in the app. You can turn it off at any time in Profile. With it off, try-on stays fully on your iPhone.</p>
+<p>When it's on, for each try-on:
+- épure first places <strong>the photo of you that you chose for try-on</strong> on a plain background, on your iPhone. It then sends that photo and <strong>a photo of one garment</strong> (the outfit's main piece, such as the dress or top; its cut-out, or the original photo if there's no cut-out) to Arcform's try-on relay (Google Cloud Run, in the United States). With them go a random code for your copy of épure (it counts your AI try-ons), your beta tester code, and Apple's check that the request comes from the genuine app. The relay passes the two photos to <strong>Google Cloud's Vertex AI</strong> to create the image. épure sends nothing else: no name, email, wardrobe details, location or other photos.
+- To keep things quick, épure may also prepare the AI image for your next suggested outfit in advance. That sends the same kind of photos and counts towards your limit.
+- <strong>Our relay doesn't store your photos or the result.</strong> It processes them in memory and discards them; nothing is written to disk, storage or logs.
+- <strong>What the relay keeps:</strong>
+  - a count of AI try-ons per install code, so it can enforce the beta limit of 20 per install, and a running total of all AI try-ons. The install code is random and not linked to your name or email; <strong>Delete everything</strong> replaces it with a new one. We delete the per-install counts when the beta ends;
+  - one short log line per request: the install code, success or error, and the time taken;
+  - Google Cloud's standard request logs for the relay, which record details such as the time, address requested, status, your IP address and device type, but not your photos.
+- <strong>How it checks requests:</strong> it uses Apple's App Attest, through Google's Firebase App Check, to confirm requests come from the genuine épure app. Firebase App Check starts only when you make your first AI try-on, never at launch, and épure includes no Firebase analytics. A tester code is also required during the beta.
+- <strong>Google processes the images under Google Cloud's terms</strong> and does not use them to train or fine-tune its models. Google runs automated safety checks on requests; if a request is flagged as possible misuse, Google may keep it for up to 90 days so that authorised Google staff can review it for policy violations, and for no other purpose. We have not turned on Google's optional request logging.
+- The finished image is sent back to your iPhone and stored there, like other try-on images. <strong>Delete everything</strong> removes it.</p>
+<p>Only use photos of yourself, or of someone who has agreed.</p>
 <h2>Sharing into épure</h2>
 <p>When you share a photo, link or text to épure from another app, it's placed in storage only épure can access. épure then imports it as a saved look and deletes the temporary copy.</p>
 <h2>Backups you make</h2>
@@ -119,13 +139,14 @@ footer { margin-top:3rem; color:var(--muted); font-size:13px; }
 <li>garments, outfits, saved looks, all photos and your style profile;</li>
 <li>every setting, including a typed city, the try-on form and the last Pinterest link;</li>
 <li>shared items not yet imported, try-on image caches, the weather cache and place name;</li>
+<li>your AI try-on photo, AI images, the AI try-on setting and consent, and your tester code; your install code is replaced with a new one;</li>
 <li>temporary files (including any backup copy), and web cookies and website data.</li>
 </ul>
 <p>Only two things stay: the fact that you've completed onboarding, and the permissions you granted in iOS Settings. Deleted records can remain in unused space inside épure's database file until the next time you open the app, when that space is cleared.
-- Deleting épure removes all of its data from your iPhone.
+- Deleting épure removes its data from your iPhone. One exception: if you used AI try-on, a security key and token that Firebase App Check created can stay in your iPhone's Keychain, as iOS keeps Keychain items after an app is deleted. They contain no photos or personal details. (Delete everything clears them. The App Attest key itself sits in the iPhone's Secure Enclave, which apps can't erase; once cleared it is never used again.)
 - You can turn off location and calendar use in épure's settings or in iOS Settings at any time.</p>
 <h2>Children</h2>
-<p>épure is not directed at children under 13, and we do not knowingly collect information from them. Because we don't collect personal information, there is nothing for us to delete; anything stored stays on the user's own device.</p>
+<p>épure is not directed at children under 13, and we do not knowingly collect information from them. We don't collect personal information: anything stored stays on the user's own device, and the AI try-on relay keeps only a count per random install code and standard request logs.</p>
 <h2>Changes</h2>
 <p>If this policy changes, we'll update this page and the date above. Significant changes will also be mentioned in the app's release notes.</p>
 <h2>Contact</h2>
