@@ -29,7 +29,7 @@ footer { margin-top:3rem; color:var(--muted); font-size:13px; }
 <body><div class="wrap">
 <a class="brand" href="../../"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 42.6 A22 22 0 0 1 50.66 30.94" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="54" cy="42.6" r="4.2" style="fill:var(--accent)"/></svg>arcform<i>.</i></a>
 <h1><b>PlanArc</b> Privacy Policy</h1>
-<p><strong>Last updated: November 27, 2026.</strong>
+<p><strong>Last updated: December 6, 2026.</strong>
 PlanArc is made by Nicholas Qiu, trading as Arcform ("we"). Contact: arcform.company@gmail.com</p>
 <h2>The short version</h2>
 <ul>
@@ -41,7 +41,8 @@ PlanArc is made by Nicholas Qiu, trading as Arcform ("we"). Contact: arcform.com
 <p>Stored only in PlanArc's private storage on the device you use:
 - exams, study sessions, goals, assignments, labs and projects you add;
 - lectures, PDFs, videos and other files you import (PlanArc keeps a copy so it can open them);
-- scores, attendance rules, colours and other settings;
+- scores, attendance rules, colours and other settings, including days you mark as off (the date and a fixed label such as "sick", never your own words);
+- for a course with a watched folder: a link (bookmark) to that folder (read-only on Mac), its name, for each imported file its path within the folder, size, date and a fingerprint, so PlanArc can spot new and updated files, and the result of the last check, including which PDFs couldn't be read;
 - which Google calendars you chose to show;
 - for Google events you've given PlanArc settings for (for example must-attend or which day to show them on): the event's ID, its calendar's ID (often your Google email address) and a simplified copy of the event's title, so PlanArc can recognise the event later.</p>
 <p>PlanArc does not sync this data through iCloud or any other service. Your device's own backups (for example iCloud Backup on iPhone or Time Machine on Mac) may include it, depending on your settings.</p>
@@ -60,11 +61,24 @@ PlanArc is made by Nicholas Qiu, trading as Arcform ("we"). Contact: arcform.com
 - <strong>Sign-in tokens</strong> are stored by Google Sign-In in your device's secure keychain.
 - <strong>Disconnect Google</strong> in PlanArc's settings revokes PlanArc's access to your Google account and removes the sign-in, the downloaded events, your calendar choices and any saved error note. Your PlanArc settings for particular events (described above) stay on your device until you delete the app. If you're offline when you disconnect, PlanArc signs you out on the device and tells you; you can then remove its access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
 <p>PlanArc's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Google's own handling of your data is described in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+<h2>Ask PlanArc (assistant)</h2>
+<p>You can type or say requests such as "What should I do now?" or "Add a lab report due Friday".
+- PlanArc first reads your request with its own built-in rules, on your device.
+- If it doesn't recognise the request and your device supports Apple Intelligence, it asks <strong>Apple's on-device language model</strong>. That runs on your device; PlanArc does not use Apple's cloud (Private Cloud Compute). For that one request it gives the model your request, the coming dates, and a short summary of your plan: up to 12 current goal titles with their type and due dates, and up to 10 of today's study blocks (their titles, times and whether they're done). Block titles can be lecture titles PlanArc read from your files. No Google Calendar details are included.
+- Your requests and the assistant's answers are not saved. Undo history is kept only until you quit the app. Any change it makes, like adding an assignment, is saved like a change you make by hand, and always asks you first.
+- The assistant never changes your Google Calendar.</p>
+<h2>Siri and Shortcuts</h2>
+<p>PlanArc offers actions for Siri, Spotlight and the Shortcuts app ("What should I do now?", skip a day, add an assignment, and ask PlanArc). When you use one, what you say or type goes through Siri or Shortcuts, which Apple handles under your Siri settings and Apple's privacy policy. PlanArc's answer, which can include study block titles, times and goal names, is shown or read out by Siri. PlanArc doesn't share your activity with Siri or Spotlight otherwise.</p>
+<h2>Watched folders (optional)</h2>
+<p>You can choose a folder for a course, for example where Goodnotes or Notability saves PDFs. PlanArc then checks that folder while it's open and copies new or updated PDFs into the course, like a normal import.
+- PlanArc only reads the folder; it never changes or deletes anything in it.
+- If a file is stored in iCloud Drive and not yet on your device, PlanArc asks your device to download it through iCloud Drive as usual. PlanArc itself sends nothing anywhere.
+- <strong>Stop watching</strong>, or deleting the course, removes the folder link and its file list. Lectures already imported stay until you delete them.</p>
 <h2>Other features</h2>
 <ul>
 <li><strong>Reminders</strong> are local notifications scheduled on your device, nothing is sent to a server. If you turn on calendar reminders, they include the Google event's title.</li>
 <li><strong>Topic naming</strong> may use Apple's on-device language model on supported devices. It runs on your device.</li>
-<li><strong>Imports</strong> come only from files you choose. They are not uploaded anywhere.</li>
+<li><strong>Imports</strong> come only from files or folders you choose. They are not uploaded anywhere.</li>
 </ul>
 <h2>Third parties</h2>
 <p>The only outside service PlanArc talks to is <strong>Google</strong>, and only if you connect Google Calendar. Like any internet request, Google receives your IP address and standard request information. Google's sign-in libraries also communicate with Google as part of signing in. PlanArc contains no advertising, analytics or crash-reporting software.</p>

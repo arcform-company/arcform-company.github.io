@@ -29,7 +29,7 @@ footer { margin-top:3rem; color:var(--muted); font-size:13px; }
 <body><div class="wrap">
 <a class="brand" href="../../"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 42.6 A22 22 0 0 1 50.66 30.94" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="54" cy="42.6" r="4.2" style="fill:var(--accent)"/></svg>arcform<i>.</i></a>
 <h1><b>épure</b> Privacy Policy</h1>
-<p><strong>Last updated: December 5, 2026.</strong>
+<p><strong>Last updated: December 6, 2026.</strong>
 épure is made by Nicholas Qiu, trading as Arcform ("we"). Contact: arcform.company@gmail.com</p>
 <h2>The short version</h2>
 <ul>
@@ -118,10 +118,10 @@ footer { margin-top:3rem; color:var(--muted); font-size:13px; }
 <p>AI try-on makes a realistic picture of you wearing an outfit. It's off until you turn it on and agree in the app. You can turn it off at any time in Profile. With it off, try-on stays fully on your iPhone.</p>
 <p>When it's on, for each try-on:
 - épure first places <strong>the photo of you that you chose for try-on</strong> on a plain background, on your iPhone. It then sends that photo and <strong>a photo of one garment</strong> (the outfit's main piece, such as the dress or top; its cut-out, or the original photo if there's no cut-out) to Arcform's try-on relay (Google Cloud Run, in the United States). With them go a random code for your copy of épure (it counts your AI try-ons), your beta tester code, and Apple's check that the request comes from the genuine app. The relay passes the two photos to <strong>Google Cloud's Vertex AI</strong> to create the image. épure sends nothing else: no name, email, wardrobe details, location or other photos.
-- To keep things quick, épure may also prepare the AI image for your next suggested outfit in advance. That sends the same kind of photos and counts towards your limit.
+- An AI image is made only when you tap <strong>Visualize with AI</strong>. épure never makes AI images on its own. A look you've already made is shown again from your iPhone without sending anything.
 - <strong>Our relay doesn't store your photos or the result.</strong> It processes them in memory and discards them; nothing is written to disk, storage or logs.
 - <strong>What the relay keeps:</strong>
-  - a count of AI try-ons per install code, so it can enforce the beta limit of 20 per install, and a running total of all AI try-ons. The install code is random and not linked to your name or email; <strong>Delete everything</strong> replaces it with a new one. We delete the per-install counts when the beta ends;
+  - a count of AI try-ons per install code, so it can enforce the beta limit of 100 per install, and a running total of all AI try-ons. The install code is random and not linked to your name or email; <strong>Delete everything</strong> replaces it with a new one. We delete the per-install counts when the beta ends;
   - one short log line per request: the install code, success or error, and the time taken;
   - Google Cloud's standard request logs for the relay, which record details such as the time, address requested, status, your IP address and device type, but not your photos.
 - <strong>How it checks requests:</strong> it uses Apple's App Attest, through Google's Firebase App Check, to confirm requests come from the genuine épure app. Firebase App Check starts only when you make your first AI try-on, never at launch, and épure includes no Firebase analytics. A tester code is also required during the beta.
