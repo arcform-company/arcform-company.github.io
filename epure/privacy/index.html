@@ -109,7 +109,7 @@ footer { margin-top:3rem; color:var(--muted); font-size:13px; }
 <tr>
 <td>AI try-on (optional, off by default)</td>
 <td>Arcform's try-on relay, then Google Cloud (Vertex AI); Google's Firebase App Check</td>
-<td>To the relay: your try-on photo, photos of up to 5 garments in that outfit (one at a time), and the AI image made so far for each later layer, with a random code for your copy of épure, your beta tester code and an App Check token. To Firebase App Check: Apple's App Attest data and basic app information (such as SDK versions), to confirm the request comes from the genuine app</td>
+<td>To the relay: your try-on photo, photos of up to 3 upper-body garments in that outfit (one at a time), and the AI image made so far for each later layer, with a random code for your copy of épure, your beta tester code and an App Check token. To Firebase App Check: Apple's App Attest data and basic app information (such as SDK versions), to confirm the request comes from the genuine app</td>
 </tr>
 </tbody>
 </table></div>
@@ -118,7 +118,7 @@ footer { margin-top:3rem; color:var(--muted); font-size:13px; }
 <p>AI try-on makes a realistic picture of you wearing an outfit. It's off until you turn it on and agree in the app. You can turn it off at any time in Profile. With it off, try-on stays fully on your iPhone.</p>
 <p>When it's on, for each try-on:
 - épure first places <strong>the photo of you that you chose for try-on</strong> on a plain background, on your iPhone.
-- It then dresses the look <strong>one garment at a time</strong>, from the inside out (for example trousers, shoes, top, sweater, jacket), using up to 5 garments. Accessories and bags are never sent. For each garment it sends Arcform's try-on relay (Google Cloud Run, in the United States) <strong>a photo of that garment</strong> (its cut-out, or the original photo if there's no cut-out) and <strong>a photo of you</strong>: your try-on photo for the first garment, then the AI image made so far for each later one. Each garment uses one of your AI try-ons.
+- It then dresses the upper body <strong>one garment at a time</strong>, from the inside out: a shirt, top or dress, then a sweater, then a jacket, so up to 3 garments. Trousers, skirts, shoes, accessories and bags are never sent; they stay as in your try-on photo. For each garment it sends Arcform's try-on relay (Google Cloud Run, in the United States) <strong>a photo of that garment</strong> (its cut-out, or the original photo if there's no cut-out) and <strong>a photo of you</strong>: your try-on photo for the first garment, then the AI image made so far for each later one. Each garment uses one of your AI try-ons.
 - With each request go a random code for your copy of épure (it counts your AI try-ons), your beta tester code, and Apple's check that the request comes from the genuine app. The relay passes the two images to <strong>Google Cloud's Vertex AI</strong> to create the next layer. épure sends nothing else: no name, email, wardrobe details, location or other photos.
 - An AI image is made only when you tap <strong>Visualize with AI</strong>. épure never makes AI images on its own. A look you've already made is shown again from your iPhone without sending anything.
 - <strong>Our relay doesn't store your photos or the result.</strong> It processes them in memory and discards them; nothing is written to disk, storage or logs.
